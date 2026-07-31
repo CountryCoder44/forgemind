@@ -1,0 +1,10 @@
+node_modules/
+dist/
+out/
+*.log
+.env
+.env.*
+fireback.config.json
+.fireback/
+coverage/
+*.tsbuildinfo

@@ -1,0 +1,17 @@
+{
+  "ollama": {
+    "baseUrl": "http://127.0.0.1:11434",
+    "defaultModel": "qwen2.5-coder:7b",
+    "embeddingModel": "nomic-embed-text",
+    "requestTimeoutMs": 120000
+  },
+  "context": {
+    "budgetChars": 12000,
+    "planBudgetChars": 24000,
+    "patchBudgetChars": 24000
+  },
+  "commands": {
+    "timeoutMs": 300000,
+    "maxOutputBytes": 200000
+  }
+}

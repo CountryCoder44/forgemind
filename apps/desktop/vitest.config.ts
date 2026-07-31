@@ -1,0 +1,11 @@
+import react from "@vitejs/plugin-react";
+import { defineConfig } from "vitest/config";
+
+export default defineConfig({
+  plugins: [react()],
+  test: {
+    environment: "node",
+    environmentMatchGlobs: [["src/renderer/**/*.test.{ts,tsx}", "jsdom"]],
+    setupFiles: ["./test/setup.ts"]
+  }
+});

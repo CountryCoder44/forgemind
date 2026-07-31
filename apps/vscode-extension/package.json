@@ -1,0 +1,45 @@
+{
+  "name": "fireback-vscode",
+  "displayName": "Fireback",
+  "description": "Local-first AI coding assistant - repository-aware chat, selected-code actions, and a controlled local agent, powered by your own Ollama models.",
+  "version": "0.0.0",
+  "publisher": "fireback-local",
+  "private": true,
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": [],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      { "command": "fireback.openChat", "title": "Fireback: Open Chat" },
+      { "command": "fireback.explainCode", "title": "Fireback: Explain Selected Code" },
+      { "command": "fireback.proposeFix", "title": "Fireback: Propose Fix for Selected Code" },
+      { "command": "fireback.generateTests", "title": "Fireback: Generate Tests for Selected Code" },
+      { "command": "fireback.sendTaskToAgent", "title": "Fireback: Send Task to Local Agent" }
+    ],
+    "menus": {
+      "editor/context": [
+        { "command": "fireback.explainCode", "when": "editorHasSelection", "group": "fireback" },
+        { "command": "fireback.proposeFix", "when": "editorHasSelection", "group": "fireback" },
+        { "command": "fireback.generateTests", "when": "editorHasSelection", "group": "fireback" }
+      ]
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.typecheck.json",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@fireback/cli": "*"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.10",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.5.4",
+    "vitest": "^2.0.5"
+  }
+}

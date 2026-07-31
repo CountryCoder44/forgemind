@@ -1,0 +1,20 @@
+{
+  "name": "fireback-local-assistant",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Local-first AI coding assistant (Fireback)",
+  "workspaces": [
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=18.17"
+  },
+  "scripts": {
+    "cli": "npm run dev --workspace apps/cli --",
+    "desktop": "npm run dev --workspace apps/desktop --",
+    "build": "npm run build --workspace apps/cli && npm run build --workspace apps/desktop && npm run build --workspace apps/vscode-extension",
+    "build:cli": "npm run build --workspace apps/cli",
+    "test": "npm run build:cli && npm run test --workspace apps/cli && npm run test --workspace apps/desktop && npm run test --workspace apps/vscode-extension",
+    "typecheck": "npm run build:cli && npm run typecheck --workspace apps/cli && npm run typecheck --workspace apps/desktop && npm run typecheck --workspace apps/vscode-extension"
+  }
+}
